@@ -315,21 +315,6 @@ Lưu ý: cần review playbook trước khi chạy ngoài môi trường lab vì
 6. Review và chạy remediation playbook tương ứng.
 7. Re-scan để xác nhận trạng thái sau khi khắc phục.
 
-## Lưu Ý Bảo Mật
-
-- Nên chạy thử trong môi trường lab hoặc staging trước.
-- Backup cấu hình SQL Server và database quan trọng trước remediation.
-- Không commit credential thật lên Git.
-- File `results/*.json` có thể chứa thông tin nhạy cảm về cấu hình server.
-- Luôn re-scan sau remediation để xác nhận kết quả.
-
-## Giới Hạn Hiện Tại
-
-- Scanner tập trung vào một số nhóm rule quan trọng, chưa bao phủ toàn bộ CIS Benchmark.
-- Một số rule phụ thuộc vào quyền của SQL login và khả năng đọc metadata/registry-backed settings.
-- `report_generator.py` hiện đang là placeholder; JSON là định dạng báo cáo chính.
-- Remediation cần được kiểm tra kỹ trước khi dùng trên môi trường production.
-
 ## Thông Tin Nhóm
 
 - Môn học: NT542
