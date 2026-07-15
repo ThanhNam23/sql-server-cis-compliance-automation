@@ -20,7 +20,7 @@ Trong môi trường vận hành thực tế, việc kiểm tra cấu hình bả
 Luồng xử lý tổng quát:
 
 ```text
-User / Interviewer
+Administrator / Automation Pipeline
         |
         v
 Ansible Control Node
@@ -52,13 +52,13 @@ JSON Results per Host
 Ansible Remediation + Re-scan
 ```
 
-## Điểm Nổi Bật Khi Demo / Phỏng Vấn
+## Điểm Nổi Bật Kỹ Thuật
 
 - Scanner được tách module rõ ràng theo từng nhóm kiểm tra bảo mật.
 - Kết quả scan có cấu trúc JSON, dễ đọc và dễ tích hợp với pipeline khác.
 - Có thể chạy trực tiếp bằng Python hoặc tự động hóa qua Ansible để scan nhiều thiết bị.
 - Có workflow remediation và re-scan để chứng minh cấu hình đã được cải thiện.
-- Phù hợp để trình bày tư duy DevSecOps: scan, detect, remediate, validate.
+- Thể hiện quy trình DevSecOps rõ ràng: scan, detect, remediate, validate.
 
 ## Công Nghệ Sử Dụng
 
@@ -169,7 +169,7 @@ sql_password=<SQL_PASSWORD>
 
 Khi cần scan thêm thiết bị, chỉ cần thêm host mới vào group `[sqlservers]`. Các playbook như `deploy_scanner.yml`, `scan_all.yml` và remediation playbook sẽ chạy trên toàn bộ host thuộc group này.
 
-Không nên commit credential thật lên Git. Khi chia sẻ hoặc demo, nên thay bằng placeholder hoặc dùng Ansible Vault.
+Không nên commit credential thật lên Git. Với môi trường dùng chung, nên thay bằng placeholder hoặc dùng Ansible Vault.
 
 ## Cách Chạy Scanner Trực Tiếp
 
@@ -305,15 +305,15 @@ Các playbook remediation nằm trong `ansible-lab/`:
 
 Lưu ý: cần review playbook trước khi chạy ngoài môi trường lab vì remediation có thể thay đổi authentication, permission, audit setting, encryption setting hoặc cấu hình SQL Server.
 
-## Kịch Bản Demo Gợi Ý
+## Quy Trình Sử Dụng Gợi Ý
 
-1. Giới thiệu vấn đề: kiểm tra cấu hình bảo mật SQL Server thủ công khó lặp lại.
-2. Mở phần kiến trúc hệ thống trong README để giải thích luồng scan.
-3. Chạy `db_scan.py` với `--module all`.
-4. Mở file `results/full_scan_result.json` để chỉ ra rule `Compliance` và `Violate`.
-5. Mở `ansible-lab/inventory.ini` để giải thích cách mở rộng scan ra nhiều thiết bị.
-6. Chạy Ansible workflow hoặc pipeline nếu muốn demo tự động hóa multi-host.
-7. Chỉ ra bước remediation và re-scan để chứng minh cải thiện sau khắc phục.
+1. Cấu hình danh sách SQL Server host trong `ansible-lab/inventory.ini`.
+2. Deploy scanner lên các Windows target bằng `deploy_scanner.yml`.
+3. Chạy full scan bằng `scan_all.yml` hoặc chạy trực tiếp `db_scan.py` với `--module all`.
+4. Kiểm tra kết quả trong `results/full_scan_result.json` hoặc file kết quả theo từng host.
+5. Xác định các rule có trạng thái `Violate`.
+6. Review và chạy remediation playbook tương ứng.
+7. Re-scan để xác nhận trạng thái sau khi khắc phục.
 
 ## Lưu Ý Bảo Mật
 
